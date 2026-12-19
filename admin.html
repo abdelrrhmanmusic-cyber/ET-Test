@@ -37,6 +37,7 @@ a{color:inherit;text-decoration:none}
 .btn-ghost:hover{border-color:#c9ced7}
 .btn-sm{padding:7px 12px;font-size:13px;border-radius:9px}
 .wrap{max-width:1220px;margin:0 auto;padding:26px 22px 60px}
+#appWrap.tight{padding-bottom:0}
 h1.page{font-size:26px;font-weight:800;margin-bottom:4px}
 .sub{color:var(--muted);font-size:14.5px;margin:0 0 22px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
@@ -225,7 +226,7 @@ table.pax td.em{white-space:normal;word-break:break-all;font-size:11px;max-width
   </div>
 </div>
 
-<div class="wrap">
+<div class="wrap" id="appWrap">
   <div class="tabs">
     <button id="tabBtnBookings" class="on"><svg class="ico"><use href="#i-ticket"/></svg> الحجوزات</button>
     <button id="tabBtnFlights"><svg class="ico"><use href="#i-plane"/></svg> الرحلات</button>
@@ -234,11 +235,6 @@ table.pax td.em{white-space:normal;word-break:break-all;font-size:11px;max-width
   <div id="viewBookings">
   <h1 class="page">الحجوزات</h1>
   <p class="sub">كل حجز بيدخل من الموقع بيظهر هنا، مع بيانات المسافرين وزر تحميل PDF.</p>
-
-  <div class="note" id="storeNote">
-    <svg class="ico"><use href="#i-info"/></svg>
-    <span id="storeNoteText">جاري التحقق من إعدادات التخزين…</span>
-  </div>
 
   <div class="stats">
     <div class="stat"><div class="b"><svg class="ico"><use href="#i-ticket"/></svg></div><div><small>إجمالي الحجوزات</small><b id="stTotal">0</b></div></div>
@@ -276,11 +272,6 @@ table.pax td.em{white-space:normal;word-break:break-all;font-size:11px;max-width
   <h1 class="page">الرحلات</h1>
   <p class="sub">أي رحلة تضيفها أو تعدّلها هنا بتظهر على الموقع فورًا. الرحلات اللي تاريخ ذهابها عدّى بتتشال من الموقع تلقائيًا.</p>
 
-  <div class="note">
-    <svg class="ico"><use href="#i-info"/></svg>
-    <span>الرحلات بتتخزن في نفس مكان الحجوزات: خدمة التخزين السحابي لو البيانات متظبطة، وإلا في متصفح الجهاز ده. ترتيب الرحلات هنا هو نفس ترتيب ظهورها على الموقع.</span>
-  </div>
-
   <div class="panel">
     <div class="toolbar">
       <button class="btn btn-red btn-sm" id="fAdd"><svg class="ico"><use href="#i-plus"/></svg> إضافة رحلة جديدة</button>
@@ -302,19 +293,14 @@ table.pax td.em{white-space:normal;word-break:break-all;font-size:11px;max-width
   </div>
 </div><!-- /viewFlights -->
 
-<div id="viewSettings" class="wrap" style="display:none">
+<div id="viewSettings" class="wrap" style="display:none;padding-top:0">
   <h1 class="page">إعدادات الموقع</h1>
   <p class="sub">أي حاجة تكتبها هنا بتظهر على الموقع على طول، من غير ما تفتح الكود.</p>
 
-  <div class="note">
-    <svg class="ico"><use href="#i-info"/></svg>
-    <span>الإعدادات بتتخزن في نفس مكان الرحلات: خدمة التخزين السحابي لو البيانات متظبطة، وإلا في متصفح الجهاز ده. يعني بتفضل محفوظة بعد إغلاق الصفحة.</span>
-  </div>
-
   <div class="panel" style="padding:22px">
     <div class="fgrid">
-      <label>رقم التليفون (اللي بيظهر في الفوتر)<input id="sPhone" placeholder="+20 115 967 3932"></label>
-      <label>رقم الواتساب<input id="sWa" placeholder="201159673932"></label>
+      <label>رقم التليفون (اللي بيظهر في الفوتر)<input id="sPhone" dir="ltr" style="text-align:left" placeholder="+20 115 967 3932"></label>
+      <label>رقم الواتساب<input id="sWa" dir="ltr" style="text-align:left" placeholder="201159673932"></label>
       <label>لينك فيسبوك (اختياري)<input id="sFb" placeholder="https://facebook.com/..."></label>
       <label>لينك انستجرام (اختياري)<input id="sIg" placeholder="https://instagram.com/..."></label>
     </div>
@@ -551,11 +537,9 @@ window.ET_DEFAULTS = JSON.parse(JSON.stringify(window.ET_CONFIG));
     if (mode === "firebase") {
       $("#storePill").classList.add("live");
       $("#storeText").textContent = "Firebase متصل";
-      $("#storeNoteText").textContent = "الحجوزات بتتخزن في Firebase، وبتظهر هنا من أي جهاز بيدخل على الموقع.";
-      $("#storeNote").style.display = "none";
     } else {
+      $("#storePill").classList.remove("live");
       $("#storeText").textContent = "تخزين محلي";
-      $("#storeNoteText").textContent = "Firebase مش متضبط في config.js، فالحجوزات محفوظة في متصفح الجهاز ده بس. لما تحط بيانات Firebase في config.js هتتخزن في قاعدة بيانات وتظهر من أي جهاز.";
     }
   }
   function fetchAll(cb) {
@@ -985,24 +969,38 @@ window.ET_DEFAULTS = JSON.parse(JSON.stringify(window.ET_CONFIG));
     var local = sLocal();
     if (!db) { sCache = local; cb && cb(sCache); return; }
     withFallback(
-      db.collection("settings").doc("site").get().then(function (d) { return (d && d.exists) ? d.data() : local; }),
+      db.collection("settings").doc("site").get().then(function (d) {
+        var remote = (d && d.exists) ? d.data() : null;
+        if (!remote) return local;
+        if (local && (local.updatedAt || 0) > (remote.updatedAt || 0)) return local;
+        return remote;
+      }),
       6000, function () { return local; },
-      function (v) { sCache = v; cb && cb(sCache); }
+      function (v) {
+        sCache = v;
+        try { if (v) localStorage.setItem(SKEY, JSON.stringify(v)); } catch (e) {}
+        cb && cb(sCache);
+      }
     );
   }
   function sFill() {
-    var d = sDefaults(), x = sCache || {};
+    var d = sDefaults(), x = sCache || sLocal() || {};
     $("#sPhone").value = (x.phone !== undefined ? x.phone : d.phone) || "";
     $("#sWa").value = (x.whatsapp !== undefined ? x.whatsapp : d.whatsapp) || "";
     $("#sFb").value = (x.facebook !== undefined ? x.facebook : d.facebook) || "";
     $("#sIg").value = (x.instagram !== undefined ? x.instagram : d.instagram) || "";
   }
   function sPersist(obj, cb) {
-    try { localStorage.setItem(SKEY, JSON.stringify(obj)); } catch (e) {}
+    obj.updatedAt = Date.now();
+    var localOk = true;
+    try { localStorage.setItem(SKEY, JSON.stringify(obj)); } catch (e) { localOk = false; }
     if (db) {
-      db.collection("settings").doc("site").set(obj)
-        .then(function () { cb && cb(true); }).catch(function () { cb && cb(false); });
-    } else if (cb) cb(true);
+      try {
+        db.collection("settings").doc("site").set(obj)
+          .then(function () { cb && cb(true, localOk); })
+          .catch(function () { cb && cb(false, localOk); });
+      } catch (e) { cb && cb(false, localOk); }
+    } else if (cb) cb(true, localOk);
   }
   $("#sSave").onclick = function () {
     var phone = $("#sPhone").value.trim();
@@ -1010,7 +1008,13 @@ window.ET_DEFAULTS = JSON.parse(JSON.stringify(window.ET_CONFIG));
     if (!wa || wa.length < 8) { toast("اكتب رقم واتساب صح"); return; }
     var obj = { phone: phone || ("+" + wa), whatsapp: wa, facebook: $("#sFb").value.trim(), instagram: $("#sIg").value.trim() };
     sCache = obj;
-    sPersist(obj, function () { $("#sWa").value = wa; toast("تم حفظ الإعدادات — هتظهر على الموقع فورًا"); });
+    sPersist(obj, function (cloudOk, localOk) {
+      $("#sWa").value = wa;
+      $("#sPhone").value = obj.phone;
+      if (!localOk) { toast("مش قادر أحفظ على الجهاز ده — اتأكد إن التخزين في المتصفح مش مقفول"); return; }
+      if (cloudOk) toast("تم حفظ الإعدادات — هتظهر على الموقع فورًا");
+      else toast("اتحفظت على الجهاز ده، لكن الحفظ في قاعدة البيانات فشل — راجع صلاحيات Firestore");
+    });
   };
   $("#sReset").onclick = function () {
     if (!confirm("استعادة رقم التليفون والواتساب والسوشيال للقيم الأصلية؟")) return;
@@ -1029,8 +1033,9 @@ window.ET_DEFAULTS = JSON.parse(JSON.stringify(window.ET_CONFIG));
     $("#tabBtnBookings").classList.toggle("on", isB);
     $("#tabBtnFlights").classList.toggle("on", isF);
     $("#tabBtnSettings").classList.toggle("on", isS);
+    var aw = document.getElementById("appWrap"); if (aw) aw.classList.toggle("tight", isS);
     if (isF) fFetch(function (d) { fRows = d; fRender(); });
-    if (isS) sFetch(function () { sFill(); });
+    if (isS) { sFill(); sFetch(function () { sFill(); }); }
   }
   $("#tabBtnBookings").onclick = function () { showView("bookings"); };
   $("#tabBtnFlights").onclick = function () { showView("flights"); };
