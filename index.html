@@ -101,7 +101,8 @@ input,select,textarea{font-family:inherit;font-size:15px;color:var(--ink)}
 .fempty b{display:block;font-size:17px;color:#12161c;margin-bottom:6px}
 .fempty span{font-size:13.5px;color:#6b7280}
 .fcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-s);display:flex;flex-direction:column;transition:.2s}
-.fcard-bag{display:inline-flex;align-items:center;gap:7px;max-width:100%;align-self:flex-start;background:var(--red-soft);color:var(--red);border-radius:999px;padding:5px 12px;margin:12px 0 8px;font-size:12.5px;font-weight:700;line-height:1.35}
+.fcard-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin:12px 0 8px}
+.fcard-bag{display:inline-flex;align-items:center;gap:7px;max-width:100%;background:var(--red-soft);color:var(--red);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700;line-height:1.35}
 .fcard-bag .ico{width:16px;height:16px;color:var(--red);flex:none}
 .fcard-bag span{min-width:0;overflow-wrap:anywhere}
 .fcard{cursor:pointer}
@@ -1194,7 +1195,11 @@ window.ET_CONFIG = {
   function parseDate(s) { var p = String(s || "").split("-"); return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])); }
   function fmtDate(s) { if (!s) return "—"; var d = parseDate(s); if (isNaN(d.getTime())) return s; return d.getDate() + " " + MONTHS[d.getMonth()] + " " + d.getFullYear(); }
   function fmtDay(s) { var d = parseDate(s); return isNaN(d.getTime()) ? "" : DAYS[d.getDay()]; }
-  function flight(id) { return (CFG.flights || []).filter(function (f) { return f.id === id; })[0] || (CFG.flights || [])[0]; }
+  function flightById(id) { return (CFG.flights || []).filter(function (f) { return f.id === id; })[0] || null; }
+  function flight(id) { return flightById(id) || (CFG.flights || [])[0]; }
+  /* مصدر واحد لوزن الأمتعة: الكارت وصفحة الرحلة والتأكيد وورقة الـPDF ورسالة الواتساب كلهم بيقروا من الدالة دي */
+  function bagOf(d) { return (d && d.baggage) ? String(d.baggage).trim() : ""; }
+  function airOf(d) { return (d && d.airline) ? String(d.airline).trim() : ""; }
   function imgSrc(f) { return (f && (f.imageData || IMG[f.image])) || IMG.aswan; }
   function icon(id, cls) { return '<svg class="ico ' + (cls || "") + '"><use href="#' + id + '"/></svg>'; }
   function toast(msg) { var t = $("#toast"); $("#toastMsg").textContent = msg; t.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove("show"); }, 3200); }
@@ -1288,7 +1293,10 @@ window.ET_CONFIG = {
               '<div class="t">' + icon("i-cal") + "<div><small>تاريخ الذهاب</small><b>" + fmtDate(f.depart) + "</b></div></div>" +
               '<div class="t">' + icon("i-cal") + "<div><small>تاريخ الرجوع</small><b>" + fmtDate(f.return) + "</b></div></div>" +
             "</div>" +
-            ((f.details && f.details.baggage) ? '<div class="fcard-bag">' + icon("i-bag") + "<span>" + esc(f.details.baggage) + "</span></div>" : "") +
+            ((bagOf(f.details) || airOf(f.details)) ? '<div class="fcard-chips">' +
+              (bagOf(f.details) ? '<div class="fcard-bag">' + icon("i-bag") + "<span>" + esc(bagOf(f.details)) + "</span></div>" : "") +
+              (airOf(f.details) ? '<div class="fcard-bag fcard-air">' + icon("i-plane") + "<span>" + esc(airOf(f.details)) + "</span></div>" : "") +
+            "</div>" : "") +
             charter +
             '<div class="fcard-foot">' +
               '<div class="price"><small>يبدأ من / للفرد</small><b>' + Number(f.price).toLocaleString("en-US") + "<em>" + CUR + "</em></b></div>" +
@@ -1397,7 +1405,7 @@ window.ET_CONFIG = {
     $("#sumRet").textContent = fmtDate(f.return);
     $("#sumType").textContent = (f.details && f.details.type) ? f.details.type : "رحلة مباشرة";
     $("#sumAir").textContent = (f.details && f.details.airline) ? f.details.airline : "—";
-    var bag = (f.details && f.details.baggage) ? f.details.baggage : "";
+    var bag = bagOf(f.details);
     $("#sumBag").textContent = bag || "—";
     $("#sumBagRow").style.display = bag ? "" : "none";
     $("#sumPrice").textContent = money(f.price);
@@ -1540,7 +1548,7 @@ window.ET_CONFIG = {
       "<div><small>المسافرون</small><b>" + paxSummary(b) + "</b></div>" +
       "<div><small>نوع الرحلة</small><b>" + esc((b.flightDetails && b.flightDetails.type) || "مباشرة") + "</b></div>" +
       "<div><small>شركة الطيران</small><b>" + esc((b.flightDetails && b.flightDetails.airline) || "—") + "</b></div>" +
-      ((b.flightDetails && b.flightDetails.baggage) ? "<div><small>وزن الأمتعة</small><b>" + esc(b.flightDetails.baggage) + "</b></div>" : "") +
+      (bagOf(b.flightDetails) ? "<div><small>وزن الأمتعة</small><b>" + esc(bagOf(b.flightDetails)) + "</b></div>" : "") +
       "<div><small>طريقة الدفع</small><b>" + esc(payLabel(b.payment)) + "</b></div>";
     $("#confPax").innerHTML =
       "<thead><tr><th>#</th><th>الاسم</th><th>النوع</th><th>" + idLabel(b) + "</th><th class=\"hide-m\">تاريخ الميلاد</th><th class=\"hide-m\">الجنسية</th><th class=\"hide-m\">التليفون</th></tr></thead><tbody>" +
@@ -1570,7 +1578,7 @@ window.ET_CONFIG = {
     L.push("*تاريخ الرجوع:* " + fmtDate(b.return));
     if (b.flightDetails && b.flightDetails.flightNo) L.push("*رقم الرحلة:* " + b.flightDetails.flightNo);
     if (b.flightDetails && b.flightDetails.airline) L.push("*شركة الطيران:* " + b.flightDetails.airline);
-    if (b.flightDetails && b.flightDetails.baggage) L.push("*وزن الأمتعة:* " + b.flightDetails.baggage);
+    if (bagOf(b.flightDetails)) L.push("*وزن الأمتعة:* " + bagOf(b.flightDetails));
     L.push("*المسافرون:* " + paxSummary(b));
     L.push("");
     L.push("*بيانات المسافرين:*");
@@ -1611,7 +1619,7 @@ window.ET_CONFIG = {
       '<table><tr><th>من</th><td>' + esc(b.fromAr) + " (" + esc(b.fromCode) + ")</td><th>إلى</th><td>" + esc(b.toAr) + " (" + esc(b.toCode) + ")</td></tr>" +
       "<tr><th>تاريخ الذهاب</th><td>" + fmtDate(b.depart) + "</td><th>تاريخ الرجوع</th><td>" + fmtDate(b.return) + "</td></tr>" +
       "<tr><th>رقم الرحلة</th><td>" + esc((b.flightDetails && b.flightDetails.flightNo) || "—") + "</td><th>شركة الطيران</th><td>" + esc((b.flightDetails && b.flightDetails.airline) || "—") + "</td></tr>" +
-      "<tr><th>نوع الرحلة</th><td>" + esc((b.flightDetails && b.flightDetails.type) || "—") + "</td><th>الأمتعة</th><td>" + esc((b.flightDetails && b.flightDetails.baggage) || "—") + "</td></tr>" +
+      "<tr><th>نوع الرحلة</th><td>" + esc((b.flightDetails && b.flightDetails.type) || "—") + "</td><th>الأمتعة</th><td>" + esc(bagOf(b.flightDetails) || "—") + "</td></tr>" +
       "<tr><th>مواعيد</th><td>" + esc(b.flightDetails ? ("الإقلاع " + b.flightDetails.departTime + " — الوصول " + b.flightDetails.arriveTime) : "—") + "</td><th>طريقة الدفع</th><td>" + esc(payLabel(b.payment)) + "</td></tr></table>" +
       "<h4>بيانات المسافرين</h4>" +
       "<table><thead>" + head + "</thead><tbody>" + rows + "</tbody></table>" +
@@ -1634,7 +1642,7 @@ window.ET_CONFIG = {
         '<div class="fd-row"><span>الوصول</span><b>' + esc(d.arriveTime || "—") + "</b></div>" +
         '<div class="fd-row"><span>نوع الرحلة</span><b>' + esc(d.type || "—") + "</b></div>" +
         '<div class="fd-row"><span>التوقفات</span><b>' + esc(d.stops || "—") + "</b></div>" +
-        '<div class="fd-row"><span>الأمتعة المسموحة</span><b>' + esc(d.baggage || "—") + "</b></div>" +
+        '<div class="fd-row"><span>الأمتعة المسموحة</span><b>' + esc(bagOf(d) || "—") + "</b></div>" +
         '<div class="fd-row"><span>تاريخ الذهاب</span><b>' + fmtDay(f.depart) + " " + fmtDate(f.depart) + "</b></div>" +
         '<div class="fd-row"><span>تاريخ الرجوع</span><b>' + fmtDay(f.return) + " " + fmtDate(f.return) + "</b></div>" +
       "</div>";
@@ -1654,8 +1662,8 @@ window.ET_CONFIG = {
     var h = location.hash.replace(/^#/, "");
     if (h.indexOf("book/") === 0) {
       var id = h.slice(5);
-      var f = flight(id);
-      if (!f) { location.hash = "#flights"; return; }
+      var f = flightById(id);
+      if (!f) { toast("الرحلة دي مش متاحة دلوقتي"); location.hash = "#flights"; return; }
       state.flightId = f.id; state.adults = 1; state.children = 0; state.infants = 0; state.payment = ""; state.passengers = []; state.submitted = false;
       $$('input[name="pay"]').forEach(function (r) { r.checked = false; });
       $("#declare").checked = false; $("#formError").classList.remove("show");
