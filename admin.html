@@ -163,6 +163,7 @@ table.pax td.em{white-space:normal;word-break:break-all;font-size:11px;max-width
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15.5 5.5v-.8a2 2 0 0 0-2-2H5.7a2 2 0 0 0-2 2v7.8a2 2 0 0 0 2 2h.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7.2h9.4M17.6 7.2H20M4 16.8h3.4M11.6 16.8H20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="15.5" cy="7.2" r="2.3" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="9.5" cy="16.8" r="2.3" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
 <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v6M12 7.6v.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
 <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3.4 13.5 6 5.2A2 2 0 0 1 7.9 3.8h8.2A2 2 0 0 1 18 5.2l2.6 8.3v4.1a2 2 0 0 1-2 2H5.4a2 2 0 0 1-2-2v-4.1Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M3.4 13.5h4.2l1 2.2h6.8l1-2.2h4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
 <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v4.5A2.5 2.5 0 0 1 15.5 21h-9A2.5 2.5 0 0 1 4 18.5v-9A2.5 2.5 0 0 1 6.5 7H11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -184,6 +185,7 @@ table.pax td.em{white-space:normal;word-break:break-all;font-size:11px;max-width
   <div class="tabs">
     <button id="tabBtnBookings" class="on"><svg class="ico"><use href="#i-ticket"/></svg> الحجوزات</button>
     <button id="tabBtnFlights"><svg class="ico"><use href="#i-plane"/></svg> الرحلات</button>
+    <button id="tabBtnSettings"><svg class="ico"><use href="#i-gear"/></svg> الإعدادات</button>
   </div>
   <div id="viewBookings">
   <h1 class="page">الحجوزات</h1>
@@ -256,6 +258,30 @@ table.pax td.em{white-space:normal;word-break:break-all;font-size:11px;max-width
   </div>
 </div><!-- /viewFlights -->
 
+<div id="viewSettings" class="wrap" style="display:none">
+  <h1 class="page">إعدادات الموقع</h1>
+  <p class="sub">أي حاجة تكتبها هنا بتظهر على الموقع على طول، من غير ما تفتح الكود.</p>
+
+  <div class="note">
+    <svg class="ico"><use href="#i-info"/></svg>
+    <span>الإعدادات بتتخزن في نفس مكان الرحلات: خدمة التخزين السحابي لو البيانات متظبطة، وإلا في متصفح الجهاز ده. يعني بتفضل محفوظة بعد إغلاق الصفحة.</span>
+  </div>
+
+  <div class="panel" style="padding:22px">
+    <div class="fgrid">
+      <label>رقم التليفون (اللي بيظهر في الفوتر)<input id="sPhone" placeholder="+20 115 967 3932"></label>
+      <label>رقم الواتساب<input id="sWa" placeholder="201159673932"></label>
+      <label>لينك فيسبوك (اختياري)<input id="sFb" placeholder="https://facebook.com/..."></label>
+      <label>لينك انستجرام (اختياري)<input id="sIg" placeholder="https://instagram.com/..."></label>
+    </div>
+    <p class="muted" id="sHint" style="font-size:12.5px;margin:2px 0 16px">رقم الواتساب بيتحول تلقائيًا للصيغة الدولية، مثال: 01159673932 ← 201159673932.</p>
+    <div class="mfoot">
+      <button class="btn btn-red" id="sSave">حفظ الإعدادات</button>
+      <button class="btn btn-ghost" id="sReset">استعادة القيم الأصلية</button>
+    </div>
+  </div>
+</div><!-- /viewSettings -->
+
 <div class="modal" id="fModal">
   <div class="modal-card" style="max-width:660px">
     <div class="modal-head">
@@ -268,8 +294,9 @@ table.pax td.em{white-space:normal;word-break:break-all;font-size:11px;max-width
         <label>كود مطار الإقلاع<input id="fFromCode" placeholder="CAI" maxlength="4"></label>
         <label>إلى (الوجهة)<input id="fToAr" placeholder="أسوان"></label>
         <label>كود مطار الوصول<input id="fToCode" placeholder="ASW" maxlength="4"></label>
+        <label>نوع الحجز<select id="fTrip"><option value="round">ذهاب وعودة</option><option value="oneway">ذهاب فقط</option></select></label>
         <label>تاريخ الذهاب<input id="fDepart" type="date"></label>
-        <label>تاريخ الرجوع<input id="fReturn" type="date"></label>
+        <label id="fReturnWrap">تاريخ الرجوع<input id="fReturn" type="date"></label>
         <label>سعر البالغ (للفرد)<input id="fPrice" type="number" min="0" step="50"></label>
         <label>سعر الطفل (اختياري)<input id="fChild" type="number" min="0" step="50"></label>
         <label>سعر الرضيع (اختياري)<input id="fInfant" type="number" min="0" step="50"></label>
@@ -286,7 +313,14 @@ table.pax td.em{white-space:normal;word-break:break-all;font-size:11px;max-width
         <label>رقم الرحلة (اختياري)<input id="fNo" placeholder="ET 512"></label>
         <label>وقت الإقلاع<input id="fDepT" type="time"></label>
         <label>وقت الوصول<input id="fArrT" type="time"></label>
-        <label>وزن الأمتعة<input id="fBag" placeholder="20 كجم"></label>
+        <label>وزن الأمتعة<input id="fBag" placeholder="مثال: 23 كجم"></label>
+        <label>الطائرة<input id="fAircraft" placeholder="Airbus A320"></label>
+        <label>مدة الرحلة<input id="fDuration" placeholder="1 س 25 د"></label>
+        <label>التوقفات<input id="fStops" placeholder="بدون توقف"></label>
+        <label>نوع الرحلة في التفاصيل<input id="fType" placeholder="شارتر — مباشرة"></label>
+      </div>
+      <div class="fgrid" style="margin-top:12px">
+        <label>تواريخ رحلات الشارتر (اختياري — تظهر تحت التواريخ في الكارت، افصل بفاصلة)<input id="fCharter" placeholder="مثال: 23 ديسمبر، 26 ديسمبر"></label>
       </div>
       <div class="mfoot">
         <button class="btn btn-red" id="fSave">حفظ الرحلة</button>
@@ -417,12 +451,27 @@ window.ET_CONFIG = {
     collection: "bookings"
   }
 };
+window.ET_DEFAULTS = JSON.parse(JSON.stringify(window.ET_CONFIG));
 </script>
 <script src="config.js"></script>
 <script>
 (function () {
   "use strict";
-  var CFG = window.ET_CONFIG || {};
+  /* دمج ملف config.js مع القيم الافتراضية: أي خانة فاضية في config.js بتسيب قيمتها الأصلية،
+     فالموقع بيفضل شغال حتى لو الملف ناقص أو فاضي. */
+  function mergeCfg(base, over) {
+    var out = JSON.parse(JSON.stringify(base || {}));
+    Object.keys(over || {}).forEach(function (k) {
+      var v = over[k];
+      if (v === undefined || v === null || v === "") return;
+      if (Object.prototype.toString.call(v) === "[object Array]") { if (v.length) out[k] = v; return; }
+      if (typeof v === "object") { out[k] = mergeCfg(out[k] || {}, v); return; }
+      out[k] = v;
+    });
+    return out;
+  }
+  var CFG = mergeCfg(window.ET_DEFAULTS || {}, window.ET_CONFIG || {});
+
   var CUR = CFG.currency || "ج.م";
   var KEY = "et_bookings_v1";
   var MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
@@ -745,6 +794,13 @@ window.ET_CONFIG = {
   }
   function fSyncSite() { if (typeof flightOptions === "function") flightOptions(); }
 
+  function tripToggle() {
+    var one = $("#fTrip").value === "oneway";
+    $("#fReturnWrap").style.display = one ? "none" : "";
+    if (one) $("#fReturn").value = "";
+  }
+  $("#fTrip").onchange = tripToggle;
+
   function fOpen(id) {
     fEditId = id || null;
     var x = id ? fById(id) : null;
@@ -756,6 +812,8 @@ window.ET_CONFIG = {
     $("#fToCode").value = x ? (x.toCode || "") : "";
     $("#fDepart").value = x ? (x.depart || "") : "";
     $("#fReturn").value = x ? (x.return || "") : "";
+    $("#fTrip").value = x ? (x.return ? "round" : "oneway") : "round";
+    tripToggle();
     $("#fPrice").value = x ? (x.price || "") : "";
     $("#fChild").value = x ? (x.childPrice || "") : "";
     $("#fInfant").value = x ? (x.infantPrice || "") : "";
@@ -767,6 +825,11 @@ window.ET_CONFIG = {
     $("#fDepT").value = x && x.details ? (x.details.departTime || "") : "";
     $("#fArrT").value = x && x.details ? (x.details.arriveTime || "") : "";
     $("#fBag").value = x && x.details ? (x.details.baggage || "") : "";
+    $("#fAircraft").value = x && x.details ? (x.details.aircraft || "") : "";
+    $("#fDuration").value = x && x.details ? (x.details.duration || "") : "";
+    $("#fStops").value = x && x.details ? (x.details.stops || "") : "";
+    $("#fType").value = x && x.details ? (x.details.type || "") : "";
+    $("#fCharter").value = x && x.charterDates ? x.charterDates.join("، ") : "";
     fImgData = x ? (x.imageData || "") : "";
     fPreview();
     $("#fModal").classList.add("open");
@@ -808,7 +871,8 @@ window.ET_CONFIG = {
       toAr: $("#fToAr").value.trim(),
       toCode: $("#fToCode").value.trim().toUpperCase(),
       depart: $("#fDepart").value,
-      return: $("#fReturn").value,
+      return: $("#fTrip").value === "oneway" ? "" : $("#fReturn").value,
+      tripType: $("#fTrip").value,
       price: Number($("#fPrice").value) || 0,
       childPrice: Number($("#fChild").value) || 0,
       infantPrice: Number($("#fInfant").value) || 0,
@@ -819,36 +883,89 @@ window.ET_CONFIG = {
     };
     if (!o.fromAr || !o.toAr || !o.depart) { toast("لازم تكتب من وإلى وتاريخ الذهاب"); return; }
     if (!o.price) { toast("لازم تكتب سعر البالغ"); return; }
-    var det = { flightNo: $("#fNo").value.trim(), airline: $("#fAirline").value.trim(), departTime: $("#fDepT").value, arriveTime: $("#fArrT").value, baggage: $("#fBag").value.trim() };
+    if (o.tripType !== "oneway" && !o.return) { toast("حدد تاريخ الرجوع أو اختار «ذهاب فقط»"); return; }
+    if (o.tripType !== "oneway" && o.return < o.depart) { toast("تاريخ الرجوع قبل تاريخ الذهاب"); return; }
+    var det = {
+      flightNo: $("#fNo").value.trim(), airline: $("#fAirline").value.trim(),
+      departTime: $("#fDepT").value, arriveTime: $("#fArrT").value, baggage: $("#fBag").value.trim(),
+      aircraft: $("#fAircraft").value.trim(), duration: $("#fDuration").value.trim(),
+      stops: $("#fStops").value.trim(), type: $("#fType").value.trim()
+    };
+    var charter = $("#fCharter").value.split(/[،,]/).map(function (v) { return v.trim(); }).filter(Boolean);
     var prev = fEditId ? fById(fEditId) : null;
     if (prev) {
       o.id = prev.id;
       o.details = Object.assign({}, prev.details || {}, det);
-      o.type = prev.type; o.stops = prev.stops; o.charterDates = prev.charterDates || [];
-      o.duration = (det.departTime && det.arriveTime) ? prev.duration || "" : (prev.duration || "");
+      o.charterDates = charter;
       o.order = prev.order;
       fRows = fRows.map(function (x) { return x.id === o.id ? o : x; });
     } else {
       o.id = "f" + Date.now().toString(36);
       o.details = det;
-      o.charterDates = [];
+      o.charterDates = charter;
       o.order = fRows.length;
       fRows.push(o);
     }
     fPersist(function () { fRender(); fSyncSite(); fClose(); toast(prev ? "تم تعديل الرحلة" : "تمت إضافة الرحلة"); });
   };
 
+  /* ==================== إعدادات الموقع ==================== */
+  var SKEY = "et_settings_v1";
+  function sLocal() { try { var v = JSON.parse(localStorage.getItem(SKEY) || "null"); return (v && typeof v === "object") ? v : null; } catch (e) { return null; } }
+  function sNormWa(v) {
+    var d = String(v || "").replace(/[^0-9]/g, "");
+    if (!d) return "";
+    if (d.indexOf("00") === 0) d = d.slice(2);
+    if (d.charAt(0) === "0") d = "20" + d.slice(1);
+    return d;
+  }
+  function sDefaults() {
+    var c = CFG.company || {};
+    return { phone: CFG.whatsappDisplay || "", whatsapp: CFG.whatsapp || "", facebook: c.facebook || "", instagram: c.instagram || "" };
+  }
+  function sFill() {
+    var d = sDefaults(), x = sLocal() || {};
+    $("#sPhone").value = (x.phone !== undefined ? x.phone : d.phone) || "";
+    $("#sWa").value = (x.whatsapp !== undefined ? x.whatsapp : d.whatsapp) || "";
+    $("#sFb").value = (x.facebook !== undefined ? x.facebook : d.facebook) || "";
+    $("#sIg").value = (x.instagram !== undefined ? x.instagram : d.instagram) || "";
+  }
+  function sPersist(obj, cb) {
+    try { localStorage.setItem(SKEY, JSON.stringify(obj)); } catch (e) {}
+    if (db) {
+      db.collection("settings").doc("site").set(obj)
+        .then(function () { cb && cb(true); }).catch(function () { cb && cb(false); });
+    } else if (cb) cb(true);
+  }
+  $("#sSave").onclick = function () {
+    var phone = $("#sPhone").value.trim();
+    var wa = sNormWa($("#sWa").value || phone);
+    if (!wa || wa.length < 8) { toast("اكتب رقم واتساب صح"); return; }
+    var obj = { phone: phone || ("+" + wa), whatsapp: wa, facebook: $("#sFb").value.trim(), instagram: $("#sIg").value.trim() };
+    sPersist(obj, function () { $("#sWa").value = wa; toast("تم حفظ الإعدادات — هتظهر على الموقع فورًا"); });
+  };
+  $("#sReset").onclick = function () {
+    if (!confirm("استعادة رقم التليفون والواتساب والسوشيال للقيم الأصلية؟")) return;
+    try { localStorage.removeItem(SKEY); } catch (e) {}
+    if (db) { try { db.collection("settings").doc("site").delete(); } catch (e) {} }
+    sFill(); toast("رجعت القيم الأصلية");
+  };
+
   /* تبويبات */
   function showView(which) {
-    var isF = which === "flights";
-    $("#viewBookings").style.display = isF ? "none" : "block";
+    var isB = which === "bookings", isF = which === "flights", isS = which === "settings";
+    $("#viewBookings").style.display = isB ? "block" : "none";
     $("#viewFlights").style.display = isF ? "block" : "none";
-    $("#tabBtnBookings").classList.toggle("on", !isF);
+    $("#viewSettings").style.display = isS ? "block" : "none";
+    $("#tabBtnBookings").classList.toggle("on", isB);
     $("#tabBtnFlights").classList.toggle("on", isF);
+    $("#tabBtnSettings").classList.toggle("on", isS);
     if (isF) fFetch(function (d) { fRows = d; fRender(); });
+    if (isS) sFill();
   }
   $("#tabBtnBookings").onclick = function () { showView("bookings"); };
   $("#tabBtnFlights").onclick = function () { showView("flights"); };
+  $("#tabBtnSettings").onclick = function () { showView("settings"); };
 
   flightOptions();
   setStore("local");
