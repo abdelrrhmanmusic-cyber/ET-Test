@@ -6,7 +6,6 @@ window.ET_CONFIG = {
   storageBucket: "economy-travel-c0169.firebasestorage.app",
   messagingSenderId: "697880058970",
   appId: "1:697880058970:web:eab0374043fe7729968c63",
-  measurementId: "G-Z9G69JCK49"
     collection: "bookings"
   }
 };
