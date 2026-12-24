@@ -125,17 +125,65 @@ table.pax td.em{white-space:normal;word-break:break-all;font-size:11px;max-width
 .ord button:disabled{opacity:.35;cursor:default}
 .thumb{width:44px;height:34px;border-radius:7px;object-fit:cover;display:block;border:1px solid #e2e5ea}
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+/* ===== موبايل صغير: الهيدر يفضل جوه الشاشة ===== */
+@media (max-width:560px){
+  .top-in{padding:0 12px;gap:8px}
+  .brand{gap:8px}
+  .brand svg{width:44px;height:34px}
+  .brand span{display:none}
+  .top-actions{gap:6px}
+  .pill{padding:6px 9px;font-size:0;gap:0}
+  .pill i{width:8px;height:8px}
+  .top-site{font-size:0;padding:9px;gap:0}
+  .top-site .ico{width:17px;height:17px}
+  #userEmail{display:none}
+}
+
+/* ===== موبايل: أعمدة أقل في جدول الرحلات ===== */
+@media (max-width:700px){
+  .hide-s{display:none}
+  #viewFlights table{font-size:12.5px}
+  #viewFlights thead th,#viewFlights tbody td{padding:9px 5px}
+  #viewFlights .thumb{width:32px;height:28px}
+  #viewFlights .route-mini{font-size:12px;gap:4px}
+  #viewFlights .route-mini .ico{width:13px;height:13px}
+  #viewFlights .acts{gap:2px}
+  #viewFlights .icon-btn{width:30px;height:30px}
+}
+
+/* ===== موبايل: التبويبات تلف سطرين + مساحة تحت زرار الحفظ ===== */
+@media (max-width:700px){
+  .tabs{flex-wrap:wrap;overflow:visible;gap:8px;margin-bottom:16px}
+  .tabs button{flex:1 1 0;justify-content:center;min-width:0;padding:10px 6px;font-size:12.5px;gap:5px}
+  .wrap{padding:20px 16px 90px}
+  .mfoot{margin-top:22px;padding-top:18px}
+  .mfoot .btn{padding:14px 16px;font-size:15px}
+}
 .fgrid label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:700;color:#4b5563}
 .fgrid input,.fgrid select{border:1px solid #d8dce2;border-radius:9px;padding:9px 11px;font:inherit;font-size:13.5px;color:#12161c;background:#fff;width:100%}
 .fgrid input:focus,.fgrid select:focus{outline:none;border-color:#e11d33;box-shadow:0 0 0 3px rgba(225,29,51,.09)}
 .fup{display:flex;flex-direction:column;gap:6px;margin-top:12px;font-size:12.5px;font-weight:700;color:#4b5563}
 .fup input{font-size:12.5px;font-weight:400}
-.fprev{margin-top:10px;display:none}
+.fprev{margin-top:10px;display:none;position:relative}
+.fprev .del{position:absolute;top:8px;inset-inline-start:8px;background:rgba(17,22,28,.82);color:#fff;border:0;border-radius:9px;padding:7px 12px;font:700 12px 'Cairo',sans-serif;cursor:pointer;display:flex;align-items:center;gap:6px}
+.fprev .del:hover{background:#d81f2a}
+.fprev .del svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8}
 .fprev img{width:100%;max-height:150px;object-fit:cover;border-radius:11px;border:1px solid #e2e5ea}
+.fhint{margin-top:8px;font-size:12px;color:#8a919c}
+.df{position:relative;display:flex;align-items:center;gap:7px}
+.df input[type=date]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0;margin:0}
+.df .df-ico{width:14px;height:14px;color:#9aa1ab;stroke-width:1.8;flex:none}
+.df .df-show{display:block;font:700 12.5px 'Cairo',sans-serif;color:#12161c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:2px 0}
+.df .df-show.empty{color:#9aa1ab;font-weight:600}
+.fchk{display:flex;align-items:center;gap:10px;border:1px solid #e3e7ee;border-radius:10px;padding:11px 13px;font-size:12.5px;font-weight:700;color:#4b5563;cursor:pointer}
+.fchk input{width:17px;height:17px;accent-color:#d81f2a;cursor:pointer}
+.fchk small{display:block;font-size:11.5px;font-weight:600;color:#8a919c;margin-top:2px}
 .mfoot{display:flex;gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid #eceef1}
 .mfoot .btn{flex:1;justify-content:center}
 @media (max-width:700px){.fgrid{grid-template-columns:1fr}}
 @media (max-width:900px){
+  .tabs{overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+  .tabs button{flex:0 0 auto;padding:9px 14px;font-size:13px}
   .stats{grid-template-columns:1fr 1fr}
   .dl{grid-template-columns:1fr 1fr}
   .top-title,.top-sep{display:none}
@@ -146,6 +194,8 @@ table.pax td.em{white-space:normal;word-break:break-all;font-size:11px;max-width
 
 /* ===== تسجيل الدخول ===== */
 .auth{position:fixed;inset:0;background:#eef1f5;z-index:200;display:flex;align-items:center;justify-content:center;padding:24px}
+.thint{display:block;margin-top:5px;font-size:11px;font-weight:600;color:#8a919c;letter-spacing:0}
+#fModal input::placeholder{color:#b6bcc6;font-weight:500}
 .auth-card{background:#fff;border:1px solid #e3e7ee;border-radius:18px;box-shadow:0 18px 50px rgba(16,24,40,.12);width:100%;max-width:400px;padding:30px 28px 26px;text-align:center}
 .auth-card .auth-logo{width:64px;height:50px;margin:0 auto 14px;display:block}
 .auth-card h2{font-size:20px;margin:0 0 6px}
@@ -167,25 +217,18 @@ table.pax td.em{white-space:normal;word-break:break-all;font-size:11px;max-width
 <div class="auth" id="authGate" style="display:none">
   <div class="auth-card" id="loginCard">
     <svg class="auth-logo"><use href="#logo-mark"/></svg>
-    <h2>تسجيل الدخول</h2>
-    <p>لوحة التحكم خاصة بفريق السفر الاقتصادي.</p>
-    <label>الإيميل<input id="loginEmail" type="email" autocomplete="username" placeholder="name@example.com"></label>
-    <label>الباسورد<input id="loginPass" type="password" autocomplete="current-password" placeholder="********"></label>
+    <h2>كلمة سر لوحة التحكم</h2>
+    <p>اكتب كلمة السر مرة واحدة، وهتفتكرها على الجهاز ده.</p>
+    <label>كلمة السر<input id="loginPass" type="password" autocomplete="current-password" placeholder="********"></label>
     <div class="auth-err" id="loginErr"></div>
     <button class="btn btn-red" id="loginBtn" type="button">دخول</button>
-    <div class="auth-note">الدخول متحقق منه من خدمة Firebase Authentication.</div>
+    <div class="auth-note">كلمة السر بتحمي تعديل الرحلات والإعدادات وقراءة الحجوزات.</div>
   </div>
   <div class="auth-card" id="needFbCard" style="display:none">
     <svg class="auth-logo"><use href="#logo-mark"/></svg>
-    <h2>لوحة التحكم محتاجة Firebase</h2>
-    <p>تسجيل الدخول بيتم عن طريق خدمة Firebase، ولسه مفيش مشروع متظبط.</p>
-    <div class="auth-steps">
-      1) حط بيانات المشروع في ملف <b>config.js</b> (apiKey و projectId وباقي القيم).<br>
-      2) من Firebase Console → Authentication → Sign-in method فعّل Email/Password.<br>
-      3) من تبويب Users اعمل مستخدم بإيميل وباسورد للفريق.<br>
-      4) ارجع افتح الصفحة دي وسجّل الدخول.
-    </div>
-    <div class="auth-note">مفيش أي بيانات بتتفتح قبل تسجيل الدخول.</div>
+    <h2>لوحة التحكم محتاجة إعداد قاعدة البيانات</h2>
+    <p>ملف config.js مش فيه بيانات Supabase.</p>
+    <div class="auth-note">لحد ما الإعداد يكتمل، الأدمن بيشتغل على التخزين المحلي بس.</div>
   </div>
 </div>
 
@@ -208,6 +251,7 @@ table.pax td.em{white-space:normal;word-break:break-all;font-size:11px;max-width
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15.5 5.5v-.8a2 2 0 0 0-2-2H5.7a2 2 0 0 0-2 2v7.8a2 2 0 0 0 2 2h.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
 <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7.2h9.4M17.6 7.2H20M4 16.8h3.4M11.6 16.8H20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="15.5" cy="7.2" r="2.3" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="9.5" cy="16.8" r="2.3" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.9 19.3a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.7 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.7 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.7a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15.1 4.7a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.3 9v.03c0 .66.4 1.26 1.03 1.56H21a2 2 0 1 1 0 4h-.09c-.63.3-1.03.9-1.03 1.56z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v6M12 7.6v.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
 <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3.4 13.5 6 5.2A2 2 0 0 1 7.9 3.8h8.2A2 2 0 0 1 18 5.2l2.6 8.3v4.1a2 2 0 0 1-2 2H5.4a2 2 0 0 1-2-2v-4.1Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M3.4 13.5h4.2l1 2.2h6.8l1-2.2h4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
 <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v4.5A2.5 2.5 0 0 1 15.5 21h-9A2.5 2.5 0 0 1 4 18.5v-9A2.5 2.5 0 0 1 6.5 7H11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -220,7 +264,7 @@ table.pax td.em{white-space:normal;word-break:break-all;font-size:11px;max-width
     <span class="top-title">لوحة التحكم</span>
     <div class="top-actions">
       <span class="pill" id="storePill"><i></i><span id="storeText">جاري التحقق…</span></span>
-      <a class="btn btn-ghost btn-sm" href="index.html"><svg class="ico"><use href="#i-ext"/></svg> عرض الموقع</a>
+      <a class="btn btn-ghost btn-sm top-site" href="index.html"><svg class="ico"><use href="#i-ext"/></svg> عرض الموقع</a>
       <span class="user-box" id="userBox" style="display:none"><span id="userEmail"></span><button class="btn btn-ghost btn-sm" id="btnLogout" type="button">خروج</button></span>
     </div>
   </div>
@@ -276,11 +320,12 @@ table.pax td.em{white-space:normal;word-break:break-all;font-size:11px;max-width
     <div class="toolbar">
       <button class="btn btn-red btn-sm" id="fAdd"><svg class="ico"><use href="#i-plus"/></svg> إضافة رحلة جديدة</button>
       <button class="btn btn-ghost btn-sm" id="fRefresh"><svg class="ico"><use href="#i-copy"/></svg> تحديث</button>
+      <button class="btn btn-ghost btn-sm" id="fSync" style="display:none"><svg class="ico"><use href="#i-copy"/></svg> <span id="fSyncTxt">رفع الرحلات المحفوظة على الجهاز</span></button>
     </div>
     <div style="overflow-x:auto">
       <table>
         <thead><tr>
-          <th>الرحلة</th><th>الذهاب</th><th>الرجوع</th><th>سعر البالغ</th><th class="hide-m">سعر الطفل</th><th class="hide-m">سعر الرضيع</th><th>المسار</th><th class="hide-m">شركة الطيران</th><th>النوع</th><th>الحالة</th><th>الترتيب</th><th>إجراءات</th>
+          <th>الرحلة</th><th>الذهاب</th><th class="hide-s">الرجوع</th><th>سعر البالغ</th><th class="hide-m">سعر الطفل</th><th class="hide-m">سعر الرضيع</th><th class="hide-s">المسار</th><th class="hide-m">شركة الطيران</th><th class="hide-s">النوع</th><th class="hide-s">الحالة</th><th class="hide-s">الترتيب</th><th>إجراءات</th>
         </tr></thead>
         <tbody id="fRows"></tbody>
       </table>
@@ -292,6 +337,7 @@ table.pax td.em{white-space:normal;word-break:break-all;font-size:11px;max-width
     </div>
   </div>
 </div><!-- /viewFlights -->
+
 
 <div id="viewSettings" class="wrap" style="display:none;padding-top:0">
   <h1 class="page">إعدادات الموقع</h1>
@@ -310,6 +356,7 @@ table.pax td.em{white-space:normal;word-break:break-all;font-size:11px;max-width
       <button class="btn btn-ghost" id="sReset">استعادة القيم الأصلية</button>
     </div>
   </div>
+
 </div><!-- /viewSettings -->
 
 <div class="modal" id="fModal">
@@ -322,7 +369,7 @@ table.pax td.em{white-space:normal;word-break:break-all;font-size:11px;max-width
       <div class="fgrid">
         <label>من (المدينة)<input id="fFromAr" placeholder="القاهرة"></label>
         <label>كود مطار الإقلاع<input id="fFromCode" placeholder="CAI" maxlength="4"></label>
-        <label>إلى (الوجهة)<input id="fToAr" placeholder="أسوان"></label>
+        <label>إلى (المدينة)<input id="fToAr" placeholder="أسوان"></label>
         <label>كود مطار الوصول<input id="fToCode" placeholder="ASW" maxlength="4"></label>
         <label>نوع الحجز<select id="fTrip"><option value="round">ذهاب وعودة</option><option value="oneway">ذهاب فقط</option></select></label>
         <label>تاريخ الذهاب<input id="fDepart" type="date"></label>
@@ -332,17 +379,17 @@ table.pax td.em{white-space:normal;word-break:break-all;font-size:11px;max-width
         <label>سعر الرضيع (اختياري)<input id="fInfant" type="number" min="0" step="50"></label>
         <label>نوع المسار<select id="fScope"><option value="domestic">محلية (بطاقة الرقم القومي)</option><option value="international">دولية (جواز سفر)</option></select></label>
         <label>نوع الرحلة<select id="fBadge"><option value="شارتر">شارتر</option><option value="شارتر دولي">شارتر دولي</option><option value="مجدولة">مجدولة</option></select></label>
-        <label>صورة الوجهة<select id="fImage"><option value="aswan">أسوان — صورة جاهزة</option><option value="luxor">الأقصر — صورة جاهزة</option><option value="amman">عمّان — صورة جاهزة</option></select></label>
       </div>
-      <label class="fup">أو ارفع صورة من جهازك (اختياري)
+      <label class="fup">صورة الرحلة (تظهر في الكارت وصفحة الحجز)
         <input id="fFile" type="file" accept="image/*">
       </label>
-      <div class="fprev" id="fPrev"><img id="fPrevImg" alt=""></div>
+      <div class="fprev" id="fPrev"><img id="fPrevImg" alt=""><button type="button" class="del" id="fImgDel"><svg viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.8h5V7M6.4 7l.9 12.2c0 .8.7 1.4 1.5 1.4h6.4c.8 0 1.5-.6 1.5-1.4L17.6 7" stroke-linecap="round" stroke-linejoin="round"/></svg>حذف الصورة</button></div>
+      <div class="fhint" id="fImgHint" style="display:none">مفيش صورة مرفوعة — الكارت هيستخدم الصورة الافتراضية.</div>
       <div class="fgrid" style="margin-top:12px">
         <label>شركة الطيران<input id="fAirline" placeholder="مصر للطيران"></label>
         <label>رقم الرحلة (اختياري)<input id="fNo" placeholder="ET 512"></label>
-        <label>وقت الإقلاع<input id="fDepT" type="time"></label>
-        <label>وقت الوصول<input id="fArrT" type="time"></label>
+        <label>وقت الإقلاع<input id="fDepT" type="text" inputmode="numeric" maxlength="5" placeholder="" dir="ltr" style="text-align:left"><small class="thint">بنظام 24 ساعة</small></label>
+        <label>وقت الوصول<input id="fArrT" type="text" inputmode="numeric" maxlength="5" placeholder="" dir="ltr" style="text-align:left"><small class="thint">بنظام 24 ساعة</small></label>
         <label>وزن الأمتعة<input id="fBag" placeholder="مثال: 23 كجم"></label>
         <label>الطائرة<input id="fAircraft" placeholder="Airbus A320"></label>
         <label>مدة الرحلة<input id="fDuration" placeholder="1 س 25 د"></label>
@@ -350,7 +397,9 @@ table.pax td.em{white-space:normal;word-break:break-all;font-size:11px;max-width
         <label>نوع الرحلة في التفاصيل<input id="fType" placeholder="شارتر — مباشرة"></label>
       </div>
       <div class="fgrid" style="margin-top:12px">
-        <label>تواريخ رحلات الشارتر (اختياري — تظهر تحت التواريخ في الكارت، افصل بفاصلة)<input id="fCharter" placeholder="مثال: 23 ديسمبر، 26 ديسمبر"></label>
+      </div>
+      <div class="fgrid" style="margin-top:12px">
+        <label class="fchk"><input type="checkbox" id="fFeat"><span>رحلة مميزة<small>تظهر في شريط الهيرو أعلى الموقع. لو مفيش رحلة مميزة، بيظهر أقرب رحلة قادمة.</small></span></label>
       </div>
       <div class="mfoot">
         <button class="btn btn-red" id="fSave">حفظ الرحلة</button>
@@ -398,11 +447,10 @@ window.ET_CONFIG = {
   },
 
   /* ---- الرحلات القادمة ----
-     image      : aswan / luxor / amman  (صور الوجهات المدمجة في الموقع)
+     image      : aswan / luxor / amman  (صور المدن المدمجة في الموقع)
      depart/return : التاريخ بصيغة YYYY-MM-DD
      price / childPrice : سعر الفرد وسعر الطفل بالعملة فوق
      badge      : الشريط الأحمر على الصورة (سيبة فاضي لو مش عايزه)
-     charterDates : تواريخ رحلات الشارتر اللي بتظهر تحت التواريخ
   */
   flights: [
     {
@@ -417,7 +465,6 @@ window.ET_CONFIG = {
       infantPrice: 900,
       scope: "domestic",
       badge: "شارتر",
-      charterDates: [],
       details: {
         flightNo: "ET 512", airline: "مصر للطيران", aircraft: "Airbus A320", duration: "1 س 25 د",
         departTime: "07:30", arriveTime: "08:55", baggage: "20 كجم",
@@ -436,7 +483,6 @@ window.ET_CONFIG = {
       infantPrice: 800,
       scope: "domestic",
       badge: "شارتر",
-      charterDates: [],
       details: {
         flightNo: "ET 508", airline: "النيل للطيران", aircraft: "Airbus A320", duration: "1 س 10 د",
         departTime: "09:15", arriveTime: "10:25", baggage: "20 كجم",
@@ -455,7 +501,6 @@ window.ET_CONFIG = {
       infantPrice: 2000,
       scope: "international",
       badge: "شارتر دولي",
-      charterDates: [],
       details: {
         flightNo: "ET 302", airline: "إير كايرو", aircraft: "Boeing 737-800", duration: "1 س 45 د",
         departTime: "13:40", arriveTime: "16:25", baggage: "23 كجم",
@@ -464,21 +509,14 @@ window.ET_CONFIG = {
     }
   ],
 
-  /* ---- Firebase (اختياري) ----
-     لو سيبتها فاضية، الحجوزات بتتخزن في متصفح الجهاز (localStorage)
-     ولوحة التحكم بتقرأها من نفس المتصفح.
-     لما تحط بيانات مشروع Firebase، الحجوزات بتتخزن في Firestore
-     وبتظهر في لوحة التحكم من أي جهاز.
-     الخطوات: أنشئ مشروع Firebase → Firestore Database → انسخ بيانات الويب هنا.
-  */
-  firebase: {
-    apiKey: "",
-    authDomain: "",
-    projectId: "",
-    storageBucket: "",
-    messagingSenderId: "",
-    appId: "",
-    collection: "bookings"
+  /* ---- Supabase (قاعدة البيانات) ----
+     رابط المشروع والمفتاح العام محطوطين هنا جوه الملف.
+     الحجوزات والرحلات والإعدادات بتتخزن في Supabase وبتظهر في
+     لوحة التحكم من أي جهاز. لو الشبكة وقعت، الصفحة بتشتغل مؤقتًا
+     من التخزين المحلي بتاع المتصفح. */
+  supabase: {
+    url: "https://fpltggpoffqpmaxqvvxy.supabase.co",
+    anonKey: "sb_publishable_pDtv5RauOZl383CgnUHPkQ_CnfHpcbl"
   }
 };
 window.ET_DEFAULTS = JSON.parse(JSON.stringify(window.ET_CONFIG));
@@ -516,15 +554,68 @@ window.ET_DEFAULTS = JSON.parse(JSON.stringify(window.ET_CONFIG));
   function localAll() { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; } }
   function flightName(b) { return b.fromAr + " ← " + b.toAr; }
 
-  function loadFirebase(cb) {
-    var f = CFG.firebase || {};
-    if (!f.apiKey || !f.projectId) return cb(null);
-    function load(src) { return new Promise(function (res, rej) { var s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
-    load("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js")
-      .then(function () { return load("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"); })
-      .then(function () { try { firebase.initializeApp(f); cb(firebase.firestore()); } catch (e) { cb(null); } })
-      .catch(function () { cb(null); });
+  /* ---------- طبقة البيانات: Supabase REST بنفس شكل نداءات Firestore ---------- */
+  function sbMake(cfg) {
+    var c = cfg.supabase || {};
+    if (!c.url || !c.anonKey) return null;
+    var base = String(c.url).replace(/\/+$/, "") + "/rest/v1/";
+    function hdr(extra) {
+      var h = { apikey: c.anonKey, "Content-Type": "application/json" };
+      try { var k = localStorage.getItem("et_admin_key"); if (k) h["x-admin-key"] = k; } catch (e) {}
+      if (extra) for (var x in extra) h[x] = extra[x];
+      return h;
+    }
+    function req(path, opt) {
+      return fetch(base + path, opt).then(function (r) {
+        if (!r.ok) { var e = new Error("supabase " + r.status); e.status = r.status; throw e; }
+        if (r.status === 204) return null;
+        return r.text().then(function (t) { return t ? JSON.parse(t) : null; });
+      });
+    }
+    function snap(arr) { return { forEach: function (cb) { arr.forEach(function (row) { cb({ id: row.id, data: function () { return row.data; } }); }); } }; }
+    function col(name) {
+      function all() { return req(name + "?select=id,data", { headers: hdr() }).then(function (a) { return a || []; }); }
+      return {
+        get: function () { return all().then(snap); },
+        orderBy: function (f, dir) {
+          return { get: function () {
+            return all().then(function (a) {
+              a.sort(function (x, y) {
+                var p = (x.data || {})[f], q = (y.data || {})[f];
+                if (p === q) return 0;
+                return (p > q ? 1 : -1) * (dir === "desc" ? -1 : 1);
+              });
+              return snap(a);
+            });
+          } };
+        },
+        doc: function (id) {
+          var q = "?id=eq." + encodeURIComponent(id);
+          return {
+            get: function () {
+              return req(name + q + "&select=id,data", { headers: hdr() }).then(function (a) {
+                var r = (a && a[0]) || null;
+                return { exists: !!r, id: id, data: function () { return r ? r.data : null; } };
+              });
+            },
+            set: function (obj) {
+              var up = name !== "bookings";
+              return req(name, {
+                method: "POST",
+                headers: hdr({ Prefer: up ? "resolution=merge-duplicates,return=minimal" : "return=minimal" }),
+                body: JSON.stringify([{ id: id, data: obj, updated_at: new Date().toISOString() }])
+              });
+            },
+            delete: function () { return req(name + q, { method: "DELETE", headers: hdr() }); }
+          };
+        }
+      };
+    }
+    return { collection: col };
   }
+  var SB = null;
+  function sbStore() { if (SB === null) SB = sbMake(CFG) || false; return SB || null; }
+  function loadFirebase(cb) { cb(sbStore()); }
   /* لو قاعدة البيانات اتأخرت أو مش متاحة، نرجع للمحفوظ في المتصفح بعد 6 ثواني */
   function withFallback(promise, ms, fallback, done) {
     var finished = false;
@@ -536,7 +627,7 @@ window.ET_DEFAULTS = JSON.parse(JSON.stringify(window.ET_CONFIG));
   function setStore(mode) {
     if (mode === "firebase") {
       $("#storePill").classList.add("live");
-      $("#storeText").textContent = "Firebase متصل";
+      $("#storeText").textContent = "متصل بالسيرفر";
     } else {
       $("#storePill").classList.remove("live");
       $("#storeText").textContent = "تخزين محلي";
@@ -545,14 +636,14 @@ window.ET_DEFAULTS = JSON.parse(JSON.stringify(window.ET_CONFIG));
   function fetchAll(cb) {
     if (db) {
       withFallback(
-        db.collection((CFG.firebase && CFG.firebase.collection) || "bookings").orderBy("createdAt", "desc").get()
+        db.collection("bookings").orderBy("createdAt", "desc").get()
           .then(function (snap) { var out = []; snap.forEach(function (d) { out.push(d.data()); }); return out; }),
         6000, function () { return localAll(); }, cb
       );
     } else cb(localAll());
   }
   function del(ref, cb) {
-    if (db) db.collection((CFG.firebase && CFG.firebase.collection) || "bookings").doc(ref).delete().then(function () { cb(true); }).catch(function () { cb(false); });
+    if (db) db.collection("bookings").doc(ref).delete().then(function () { cb(true); }).catch(function () { cb(false); });
     else { var all = localAll().filter(function (b) { return b.ref !== ref; }); localStorage.setItem(KEY, JSON.stringify(all)); cb(true); }
   }
 
@@ -750,9 +841,9 @@ window.ET_DEFAULTS = JSON.parse(JSON.stringify(window.ET_CONFIG));
 
   /* ==================== إدارة الرحلات ==================== */
   var FKEY = "et_flights_v1";
-  var fRows = [], fEditId = null, fImgData = "";
+  var fRows = [], fEditId = null, fImgData = "", fMissing = [];
 
-  function fLocal() { try { var v = JSON.parse(localStorage.getItem(FKEY) || "null"); return (v && v.length) ? v : null; } catch (e) { return null; } }
+  function fLocal() { try { var v = JSON.parse(localStorage.getItem(FKEY) || "null"); return Array.isArray(v) ? v : null; } catch (e) { return null; } }
   function fSeed() { return (CFG.flights || []).map(function (x, i) { var o = JSON.parse(JSON.stringify(x)); o.order = i; return o; }); }
   function fSaveLocal(list) { try { localStorage.setItem(FKEY, JSON.stringify(list)); } catch (e) {} }
   function todayStr() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
@@ -766,6 +857,9 @@ window.ET_DEFAULTS = JSON.parse(JSON.stringify(window.ET_CONFIG));
         db.collection("flights").get().then(function (snap) {
           var out = []; snap.forEach(function (d) { out.push(d.data()); });
           if (!out.length) { out = local || fSeed(); fSaveLocal(out); }
+          /* رحلات محفوظة على الجهاز ولسه مش مرفوعة على السحابة */
+          fMissing = (local || []).filter(function (x) { return x && x.id && !out.some(function (c) { return c.id === x.id; }); });
+          fSyncBar();
           out.sort(function (a, b) { return (Number(a.order) || 0) - (Number(b.order) || 0); });
           return out;
         }),
@@ -774,6 +868,8 @@ window.ET_DEFAULTS = JSON.parse(JSON.stringify(window.ET_CONFIG));
     } else {
       var out = local || fSeed();
       if (!local) fSaveLocal(out);
+      fMissing = [];
+      fSyncBar();
       cb(out);
     }
   }
@@ -801,17 +897,17 @@ window.ET_DEFAULTS = JSON.parse(JSON.stringify(window.ET_CONFIG));
         '<div><div class="route-mini">' + esc(x.fromAr) + '<svg class="ico"><use href="#i-plane"/></svg>' + esc(x.toAr) + "</div>" +
         '<small class="muted">' + esc((x.fromCode || "") + " — " + (x.toCode || "")) + "</small></div></div></td>" +
         "<td>" + fmtDate(x.depart) + "</td>" +
-        "<td>" + fmtDate(x.return) + "</td>" +
+        '<td class="hide-s">' + fmtDate(x.return) + "</td>" +
         '<td><b style="color:#12161c">' + money(x.price) + "</b></td>" +
         '<td class="hide-m"><span class="muted">' + (x.childPrice ? money(x.childPrice) : "—") + "</span></td>" +
         '<td class="hide-m"><span class="muted">' + (x.infantPrice ? money(x.infantPrice) : "—") + "</span></td>" +
-        "<td>" + (x.scope === "international" ? '<span class="badge-int">دولية</span>' : '<span class="badge-dom">محلية</span>') + "</td>" +
+        '<td class="hide-s">' + (x.scope === "international" ? '<span class="badge-int">دولية</span>' : '<span class="badge-dom">محلية</span>') + "</td>" +
         '<td class="hide-m"><span class="muted">' + esc((x.details && x.details.airline) || "—") + "</span></td>" +
-        "<td>" + esc(x.badge || "—") + "</td>" +
-        "<td>" + st + "</td>" +
-        '<td><div class="ord"><button data-up="' + i + '" ' + (i === 0 ? "disabled" : "") + ' title="لأعلى">▲</button><button data-down="' + i + '" ' + (i === fRows.length - 1 ? "disabled" : "") + ' title="لأسفل">▼</button></div></td>' +
+        '<td class="hide-s">' + esc(x.badge || "—") + "</td>" +
+        '<td class="hide-s">' + st + "</td>" +
+        '<td class="hide-s"><div class="ord"><button data-up="' + i + '" ' + (i === 0 ? "disabled" : "") + ' title="لأعلى">▲</button><button data-down="' + i + '" ' + (i === fRows.length - 1 ? "disabled" : "") + ' title="لأسفل">▼</button></div></td>' +
         '<td><div class="acts">' +
-          '<button class="icon-btn" data-edit="' + esc(x.id) + '" title="تعديل"><svg class="ico"><use href="#i-copy"/></svg></button>' +
+          '<button class="icon-btn" data-edit="' + esc(x.id) + '" title="تعديل"><svg class="ico"><use href="#i-cog"/></svg></button>' +
           '<button class="icon-btn del" data-fdel="' + esc(x.id) + '" title="حذف"><svg class="ico"><use href="#i-trash"/></svg></button>' +
         "</div></td></tr>";
     }).join("");
@@ -861,24 +957,75 @@ window.ET_DEFAULTS = JSON.parse(JSON.stringify(window.ET_CONFIG));
     $("#fScope").value = x ? (x.scope || "domestic") : "domestic";
     $("#fAirline").value = x && x.details ? (x.details.airline || "") : "";
     $("#fBadge").value = x ? (x.badge || "شارتر") : "شارتر";
-    $("#fImage").value = x ? (x.image || "aswan") : "aswan";
+
     $("#fNo").value = x && x.details ? (x.details.flightNo || "") : "";
-    $("#fDepT").value = x && x.details ? (x.details.departTime || "") : "";
-    $("#fArrT").value = x && x.details ? (x.details.arriveTime || "") : "";
+    $("#fDepT").value = x && x.details ? fmtT(x.details.departTime) : "";
+    $("#fArrT").value = x && x.details ? fmtT(x.details.arriveTime) : "";
     $("#fBag").value = x && x.details ? (x.details.baggage || "") : "";
     $("#fAircraft").value = x && x.details ? (x.details.aircraft || "") : "";
     $("#fDuration").value = x && x.details ? (x.details.duration || "") : "";
     $("#fStops").value = x && x.details ? (x.details.stops || "") : "";
     $("#fType").value = x && x.details ? (x.details.type || "") : "";
-    $("#fCharter").value = x && x.charterDates ? x.charterDates.join("، ") : "";
+    $("#fFeat").checked = !!(x && x.featured);
     fImgData = x ? (x.imageData || "") : "";
     fPreview();
+    prettyDates($("#fModal"));
     $("#fModal").classList.add("open");
   }
   function fPreview() {
     var box = $("#fPrev"), img = $("#fPrevImg");
     if (fImgData) { img.src = fImgData; box.style.display = "block"; }
     else { box.style.display = "none"; img.removeAttribute("src"); }
+    var h = $("#fImgHint"); if (h) h.style.display = fImgData ? "none" : "block";
+  }
+  $("#fImgDel").onclick = function () {
+    fImgData = ""; $("#fFile").value = ""; fPreview(); toast("تم حذف الصورة — هتترجع الافتراضية");
+  };
+  /* الوقت 24 ساعة: بيقبل 1430 أو 14.30 أو 2:30 م ويحوّلها لـ 14:30 */
+  function fmtT(v) {
+    var s = String(v == null ? "" : v).trim();
+    if (!s) return "";
+    var ap = "", m = s.match(/^(\d{1,2})[:.](\d{1,2})\s*([AaPp]\.?[Mm]\.?|ص|م)?$/);
+    if (m) { ap = m[3] || ""; }
+    else {
+      var m2 = s.match(/^(\d{3,4})$/);
+      if (!m2) return s;
+      var d4 = ("000" + m2[1]).slice(-4);
+      m = [0, d4.slice(0, 2), d4.slice(2)];
+    }
+    var h = Number(m[1]), mi = Number(m[2]);
+    if (/^(pm|p\.m\.|م)$/i.test(ap) && h < 12) h += 12;
+    if (/^(am|a\.m\.|ص)$/i.test(ap) && h === 12) h = 0;
+    if (!(h >= 0 && h < 24) || !(mi >= 0 && mi < 60)) return "";
+    return ("0" + h).slice(-2) + ":" + ("0" + mi).slice(-2);
+  }
+  function prettyDates(root) {
+    var scope = root || document;
+    Array.prototype.forEach.call(scope.querySelectorAll ? scope.querySelectorAll("input[type=date]") : [], function (inp) {
+      if (inp.__pd) { if (inp.__sync) inp.__sync(); return; }
+      inp.__pd = true;
+      var wrap = document.createElement("span");
+      wrap.className = "df";
+      inp.parentNode.insertBefore(wrap, inp);
+      wrap.appendChild(inp);
+      wrap.insertAdjacentHTML("afterbegin", '<svg class="ico df-ico"><use href="#i-cal"/></svg>');
+      var show = document.createElement("span");
+      show.className = "df-show";
+      wrap.appendChild(show);
+      function sync() {
+        var v = inp.value;
+        show.textContent = v ? fmtDate(v) : "يوم / شهر / سنة";
+        show.classList.toggle("empty", !v);
+      }
+      inp.addEventListener("change", sync);
+      inp.addEventListener("input", sync);
+      wrap.addEventListener("click", function (e) {
+        if (e.target === inp) return;
+        try { inp.showPicker(); } catch (err) { inp.focus(); }
+      });
+      inp.__sync = sync;
+      sync();
+    });
   }
   function fClose() { $("#fModal").classList.remove("open"); fEditId = null; fImgData = ""; }
 
@@ -886,18 +1033,35 @@ window.ET_DEFAULTS = JSON.parse(JSON.stringify(window.ET_CONFIG));
   $("#fClose").onclick = fClose;
   $("#fCancel").onclick = fClose;
   $("#fModal").addEventListener("click", function (e) { if (e.target.id === "fModal") fClose(); });
-  $("#fRefresh").onclick = function () { fFetch(function (d) { fRows = d; fRender(); toast("تم التحديث"); }); };
+  $("#fRefresh").onclick = function () { fFetch(function (d) { fRows = d; fSyncBar(); fRender(); toast("تم التحديث"); }); };
+  function fSyncBar() {
+    var b = $("#fSync"), t = $("#fSyncTxt");
+    if (!b) return;
+    var show = !!(db && fMissing.length);
+    b.style.display = show ? "" : "none";
+    if (show && t) t.textContent = "رفع " + (fMissing.length === 1 ? "رحلة محفوظة" : fMissing.length + " رحلات محفوظة") + " على الجهاز للسحابة";
+  }
+  $("#fSync").onclick = function () {
+    if (!db || !fMissing.length) return;
+    var add = fMissing.slice();
+    fRows = fRows.concat(add);
+    fRows.forEach(function (x, i) { x.order = i; });
+    fPersist(function (ok) {
+      if (ok) { fMissing = []; fSyncBar(); fRender(); toast("اترفعوا على السحابة — هيظهروا على الموقع"); }
+      else toast("مش قادر أرفع — اتأكد من إعداد قاعدة البيانات");
+    });
+  };
   $("#fFile").onchange = function (e) {
     var file = e.target.files && e.target.files[0]; if (!file) return;
     var rd = new FileReader();
     rd.onload = function (ev) {
       var im = new Image();
       im.onload = function () {
-        var max = 1100, w = im.width, h = im.height;
+        var max = 1000, w = im.width, h = im.height;
         if (w > max) { h = Math.round(h * max / w); w = max; }
         var c = document.createElement("canvas"); c.width = w; c.height = h;
         c.getContext("2d").drawImage(im, 0, 0, w, h);
-        fImgData = c.toDataURL("image/jpeg", 0.82);
+        fImgData = c.toDataURL("image/jpeg", 0.75);
         fPreview();
       };
       im.src = ev.target.result;
@@ -919,8 +1083,8 @@ window.ET_DEFAULTS = JSON.parse(JSON.stringify(window.ET_CONFIG));
       infantPrice: Number($("#fInfant").value) || 0,
       scope: $("#fScope").value || "domestic",
       badge: $("#fBadge").value,
-      image: $("#fImage").value,
-      imageData: fImgData || ""
+      imageData: fImgData || "",
+      featured: $("#fFeat").checked
     };
     if (!o.fromAr || !o.toAr || !o.depart) { toast("لازم تكتب من وإلى وتاريخ الذهاب"); return; }
     if (!o.price) { toast("لازم تكتب سعر البالغ"); return; }
@@ -928,26 +1092,29 @@ window.ET_DEFAULTS = JSON.parse(JSON.stringify(window.ET_CONFIG));
     if (o.tripType !== "oneway" && o.return < o.depart) { toast("تاريخ الرجوع قبل تاريخ الذهاب"); return; }
     var det = {
       flightNo: $("#fNo").value.trim(), airline: $("#fAirline").value.trim(),
-      departTime: $("#fDepT").value, arriveTime: $("#fArrT").value, baggage: $("#fBag").value.trim(),
+      departTime: fmtT($("#fDepT").value), arriveTime: fmtT($("#fArrT").value), baggage: $("#fBag").value.trim(),
       aircraft: $("#fAircraft").value.trim(), duration: $("#fDuration").value.trim(),
       stops: $("#fStops").value.trim(), type: $("#fType").value.trim()
     };
-    var charter = $("#fCharter").value.split(/[،,]/).map(function (v) { return v.trim(); }).filter(Boolean);
+    if (o.featured) fRows.forEach(function (x) { x.featured = false; });
     var prev = fEditId ? fById(fEditId) : null;
     if (prev) {
       o.id = prev.id;
+      o.image = prev.image || "";
       o.details = Object.assign({}, prev.details || {}, det);
-      o.charterDates = charter;
       o.order = prev.order;
       fRows = fRows.map(function (x) { return x.id === o.id ? o : x; });
     } else {
       o.id = "f" + Date.now().toString(36);
       o.details = det;
-      o.charterDates = charter;
       o.order = fRows.length;
       fRows.push(o);
     }
-    fPersist(function () { fRender(); fSyncSite(); fClose(); toast(prev ? "تم تعديل الرحلة" : "تمت إضافة الرحلة"); });
+    fPersist(function (ok) {
+      fRender(); fSyncSite(); fClose();
+      if (ok === false) toast("الرحلة اتحفظت على الجهاز، بس التخزين السحابي مش متاح دلوقتي");
+      else toast(prev ? "تم تعديل الرحلة" : "تمت إضافة الرحلة");
+    });
   };
 
   /* ==================== إعدادات الموقع ==================== */
@@ -989,6 +1156,7 @@ window.ET_DEFAULTS = JSON.parse(JSON.stringify(window.ET_CONFIG));
     $("#sWa").value = (x.whatsapp !== undefined ? x.whatsapp : d.whatsapp) || "";
     $("#sFb").value = (x.facebook !== undefined ? x.facebook : d.facebook) || "";
     $("#sIg").value = (x.instagram !== undefined ? x.instagram : d.instagram) || "";
+    prettyDates($("#viewSettings"));
   }
   function sPersist(obj, cb) {
     obj.updatedAt = Date.now();
@@ -1013,7 +1181,7 @@ window.ET_DEFAULTS = JSON.parse(JSON.stringify(window.ET_CONFIG));
       $("#sPhone").value = obj.phone;
       if (!localOk) { toast("مش قادر أحفظ على الجهاز ده — اتأكد إن التخزين في المتصفح مش مقفول"); return; }
       if (cloudOk) toast("تم حفظ الإعدادات — هتظهر على الموقع فورًا");
-      else toast("اتحفظت على الجهاز ده، لكن الحفظ في قاعدة البيانات فشل — راجع صلاحيات Firestore");
+      else toast("اتحفظت على الجهاز ده، لكن الحفظ في قاعدة البيانات فشل — اتأكد من الشبكة وحاول تاني");
     });
   };
   $("#sReset").onclick = function () {
@@ -1044,34 +1212,33 @@ window.ET_DEFAULTS = JSON.parse(JSON.stringify(window.ET_CONFIG));
   flightOptions();
   setStore("local");
 
-  /* ==================== تسجيل الدخول ==================== */
-  var auth = null;
+  /* ==================== حماية لوحة التحكم ==================== */
+  /* كلمة سر واحدة. مش بنخزّنها في الملف: المستخدم بيكتبها أول مرة وبتتخزن
+     في المتصفح، والسيرفر بيتأكد منها في كل طلب كتابة/حذف أو قراءة حجوزات. */
 
   function startData() {
     refresh();
     fFetch(function (d) { fRows = d; fRender(); });
     sFetch(function () { if ($("#viewSettings").style.display !== "none") sFill(); });
   }
-  function loadAuthSDK() {
-    if (window.firebase && firebase.auth) return Promise.resolve();
-    function load(src) { return new Promise(function (res, rej) { var s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
-    return load("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js")
-      .then(function () { return load("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"); });
-  }
   function authErr(msg) {
     var el = $("#loginErr");
     el.textContent = msg || "";
     el.classList.toggle("show", !!msg);
   }
-  function mapAuthError(e) {
-    var c = (e && e.code) || "";
-    if (c === "auth/invalid-email") return "الإيميل مش مكتوب صح.";
-    if (c === "auth/user-not-found" || c === "auth/wrong-password" || c === "auth/invalid-credential" || c === "auth/invalid-login-credentials") return "الإيميل أو الباسورد غلط.";
-    if (c === "auth/too-many-requests") return "محاولات دخول كتير. استنى شوية وجرب تاني.";
-    if (c === "auth/network-request-failed") return "مشكلة في الاتصال بالإنترنت. جرب تاني.";
-    if (c === "auth/user-disabled") return "الحساب ده متوقف.";
-    if (c === "auth/operation-not-allowed") return "تسجيل الدخول بالإيميل والباسورد مش مفعّل في Firebase.";
-    return "مش قادر أسجّل الدخول" + (c ? " (" + c + ")" : "") + ".";
+  function clearKey() { try { localStorage.removeItem("et_admin_key"); } catch (e) {} }
+  function savedKey() { try { return localStorage.getItem("et_admin_key") || ""; } catch (e) { return ""; } }
+  function verifyKey(k, cb) {
+    var c = CFG.supabase || {};
+    if (!c.url || !c.anonKey) return cb(false);
+    fetch(String(c.url).replace(/\/+$/, "") + "/rest/v1/rpc/et_check_admin", {
+      method: "POST",
+      headers: { apikey: c.anonKey, "Content-Type": "application/json", "x-admin-key": k },
+      body: "{}"
+    }).then(function (r) {
+      return r.ok ? r.json() : false;
+    }).then(function (v) { cb(v === true); })
+      .catch(function () { cb("net"); });
   }
   function showLogin() {
     $("#authGate").style.display = "flex";
@@ -1081,12 +1248,15 @@ window.ET_DEFAULTS = JSON.parse(JSON.stringify(window.ET_CONFIG));
   }
   function enterApp() {
     $("#authGate").style.display = "none";
-    loadFirebase(function (store) { db = store; setStore(store ? "firebase" : "local"); startData(); });
+    var store = sbStore();
+    db = store;
+    setStore(store ? "firebase" : "local");
+    $("#userBox").style.display = "flex";
+    $("#userEmail").textContent = "الأدمن";
+    startData();
   }
   function boot() {
-    var f = CFG.firebase || {};
-    var configured = !!(f.apiKey && f.projectId);
-    if (!configured) {
+    if (!sbStore()) {
       $("#authGate").style.display = "flex";
       $("#loginCard").style.display = "none";
       $("#needFbCard").style.display = "block";
@@ -1096,30 +1266,29 @@ window.ET_DEFAULTS = JSON.parse(JSON.stringify(window.ET_CONFIG));
     }
     $("#loginCard").style.display = "block";
     $("#needFbCard").style.display = "none";
-    showLogin();
-    loadAuthSDK().then(function () {
-      try { if (!firebase.apps || !firebase.apps.length) firebase.initializeApp(f); } catch (e) {}
-      auth = firebase.auth();
-      auth.onAuthStateChanged(function (user) {
-        if (user) { $("#userBox").style.display = "flex"; $("#userEmail").textContent = user.email || ""; enterApp(); }
-        else { showLogin(); }
-      });
-    }).catch(function () { authErr("مش قادر أحمّل خدمة تسجيل الدخول. اتأكد من الاتصال بالإنترنت."); });
+    var k = savedKey();
+    if (!k) { showLogin(); return; }
+    verifyKey(k, function (ok) {
+      if (ok === false) { clearKey(); showLogin(); }
+      else { enterApp(); }
+    });
   }
   $("#loginBtn").onclick = function () {
-    var em = $("#loginEmail").value.trim(), pw = $("#loginPass").value;
-    if (!em || !pw) { authErr("اكتب الإيميل والباسورد."); return; }
-    if (!auth) { authErr("خدمة الدخول لسه بتحمّل، جرب تاني بعد لحظة."); return; }
+    var pw = $("#loginPass").value.trim();
+    if (!pw) { authErr("اكتب كلمة السر."); return; }
     authErr("");
     $("#loginBtn").disabled = true;
-    auth.signInWithEmailAndPassword(em, pw)
-      .catch(function (e) { authErr(mapAuthError(e)); })
-      .then(function () { $("#loginBtn").disabled = false; });
+    verifyKey(pw, function (ok) {
+      $("#loginBtn").disabled = false;
+      if (ok === false) { authErr("كلمة السر غلط."); return; }
+      try { localStorage.setItem("et_admin_key", pw); } catch (e) {}
+      enterApp();
+      if (ok === "net") toast("مش قادر أتأكد من الكلمة دلوقتي — شغال على التخزين المحلي لحد ما الشبكة ترجع");
+    });
   };
   function loginEnter(e) { if (e.key === "Enter") $("#loginBtn").click(); }
   $("#loginPass").addEventListener("keydown", loginEnter);
-  $("#loginEmail").addEventListener("keydown", loginEnter);
-  $("#btnLogout").onclick = function () { if (auth) auth.signOut(); else showLogin(); };
+  $("#btnLogout").onclick = function () { clearKey(); showLogin(); };
 
   boot();
 })();
